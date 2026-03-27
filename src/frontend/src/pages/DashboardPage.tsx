@@ -9,6 +9,99 @@ interface DashboardPageProps {
   onNavigate: (page: string) => void;
 }
 
+const EASY_TASKS = [
+  {
+    title: "Like & Follow on Instagram",
+    reward: 50,
+    category: "Social",
+    link: null,
+    action: null,
+  },
+  {
+    title: "Join WhatsApp Channel",
+    reward: 50,
+    category: "WhatsApp",
+    link: "https://whatsapp.com/channel/0029VbCOVty3bbUxLbVAeW25",
+    action: null,
+  },
+  {
+    title: "Complete a short survey",
+    reward: 100,
+    category: "Survey",
+    link: null,
+    action: null,
+  },
+  {
+    title: "Data entry (30 rows)",
+    reward: 150,
+    category: "Data",
+    link: null,
+    action: null,
+  },
+  {
+    title: "Watch a YouTube video",
+    reward: 75,
+    category: "Video",
+    link: null,
+    action: null,
+  },
+  {
+    title: "Join WhatsApp Group",
+    reward: 50,
+    category: "WhatsApp",
+    link: null,
+    action: null,
+  },
+  {
+    title: "Rate an app on Play Store",
+    reward: 80,
+    category: "App",
+    link: null,
+    action: null,
+  },
+  {
+    title: "Share a post on Facebook",
+    reward: 60,
+    category: "Social",
+    link: null,
+    action: null,
+  },
+  {
+    title: "Register on a website",
+    reward: 200,
+    category: "Web",
+    link: null,
+    action: null,
+  },
+  // Quran App Installs
+  {
+    title: "Install Al Quran (Tafsir & by Word)",
+    reward: 1000,
+    category: "Install",
+    link: "https://play.google.com/store/apps/details?id=com.greentech.quran",
+    action: "install",
+  },
+  {
+    title: "Install iQuran - القرآن الكريم",
+    reward: 1000,
+    category: "Install",
+    link: "https://play.google.com/store/apps/details?id=com.iquran",
+    action: "install",
+  },
+  {
+    title: "Install Quran Majeed - Prayer Times",
+    reward: 1000,
+    category: "Install",
+    link: "https://play.google.com/store/apps/details?id=com.pakdata.quranmajeed",
+    action: "install",
+  },
+];
+
+const ACTION_LABELS: Record<string, string> = {
+  play: "Play Game",
+  install: "Install App",
+};
+
 export default function DashboardPage({ onNavigate }: DashboardPageProps) {
   const { data: profile, isLoading: profileLoading } =
     useGetCallerUserProfile();
@@ -176,39 +269,58 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
           Easy Tasks
         </p>
         <div className="space-y-2">
-          {[
-            {
-              title: "Like & Follow on Instagram",
-              reward: 50,
-              category: "Social",
-            },
-            {
-              title: "Complete a short survey",
-              reward: 100,
-              category: "Survey",
-            },
-            { title: "Data entry (30 rows)", reward: 150, category: "Data" },
-          ].map((task, i) => (
-            <motion.button
+          {EASY_TASKS.map((task, i) => (
+            <motion.div
               key={task.title}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.35 + i * 0.05 }}
-              type="button"
-              data-ocid={`dashboard.easy_task.item.${i + 1}`}
-              onClick={() => onNavigate("browse-tasks")}
-              className="w-full bg-[#111] rounded-xl border border-[#222] px-4 py-3 flex items-center justify-between hover:border-green-800 transition-colors text-left"
+              transition={{ delay: 0.35 + i * 0.04 }}
+              className="w-full bg-[#111] rounded-xl border border-[#222] px-4 py-3 flex items-center justify-between"
             >
-              <div>
+              <div className="flex-1">
                 <p className="text-white text-sm">{task.title}</p>
-                <span className="text-[10px] text-gray-500 bg-[#1a1a1a] px-2 py-0.5 rounded-full mt-1 inline-block">
+                <span
+                  className={`text-[10px] px-2 py-0.5 rounded-full mt-1 inline-block ${
+                    task.action === "install"
+                      ? "bg-blue-500/20 text-blue-400"
+                      : task.action === "play"
+                        ? "bg-yellow-500/20 text-yellow-400"
+                        : "text-gray-500 bg-[#1a1a1a]"
+                  }`}
+                >
                   {task.category}
                 </span>
               </div>
-              <span className="text-green-400 text-sm font-bold">
-                PKR {task.reward}
-              </span>
-            </motion.button>
+              <div className="flex items-center gap-2">
+                <span className="text-green-400 text-sm font-bold">
+                  PKR {task.reward}
+                </span>
+                {task.link && (
+                  <button
+                    type="button"
+                    onClick={() => window.open(task.link!, "_blank")}
+                    className={`text-[11px] font-semibold px-3 py-1 rounded-full ${
+                      task.action === "install"
+                        ? "bg-blue-500 text-white"
+                        : task.action === "play"
+                          ? "bg-yellow-500 text-black"
+                          : "bg-green-600 text-white"
+                    }`}
+                  >
+                    {task.action ? ACTION_LABELS[task.action] : "Go"}
+                  </button>
+                )}
+                {!task.link && (
+                  <button
+                    type="button"
+                    onClick={() => onNavigate("browse-tasks")}
+                    className="text-[11px] font-semibold px-3 py-1 rounded-full bg-green-600 text-white"
+                  >
+                    Start
+                  </button>
+                )}
+              </div>
+            </motion.div>
           ))}
         </div>
       </div>
